@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste da API da Loja</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f1f1f1;
+      padding: 30px;
+    }
+    h1 {
+      color: #00ffcc;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #00ffcc;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    pre {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 5px;
+      color: #0f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h1>Teste da API da Loja</h1>
+
+  <button onclick="listarProdutos()">Listar Produtos (GET)</button>
+  <button onclick="adicionarProduto()">Adicionar Produto (POST)</button>
+
+  <h2>Resposta:</h2>
+  <pre id="saida">Clique em um botão para testar a API...</pre>
+
+  <script>
+    const apiURL = 'http://localhost:3000/produtos';
+
+    async function listarProdutos() {
+      const resposta = await fetch(apiURL);
+      const dados = await resposta.json();
+      document.getElementById('saida').textContent = JSON.stringify(dados, null, 2);
+    }
+
+    async function adicionarProduto() {
+      const novoProduto = {
+        nome: 'Produto de Teste',
+        preco: 49.90,
+        descricao: 'Produto adicionado via HTML de teste'
+      };
+
+      const resposta = await fetch(apiURL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(novoProduto)
+      });
+
+      const dados = await resposta.json();
+      document.getElementById('saida').textContent = JSON.stringify(dados, null, 2);
+    }
+  </script>
+</body>
+</html>

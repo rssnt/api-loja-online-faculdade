@@ -309,19 +309,5 @@ curl -X POST http://localhost:3000/pedidos \
 - ✅ Formato JSON para requisições e respostas
 - ✅ Stateless (sem estado entre requisições)
 
-##  Melhorias Futuras
-
-- [ ] Implementar autenticação JWT
-- [ ] Adicionar validação de dados com express-validator
-- [ ] Implementar paginação nas listagens
-- [ ] Adicionar testes automatizados
-- [ ] Documentação com Swagger
-- [ ] Separar rotas de admin e cliente
-
 ##  Autor
-
 Desenvolvido para trabalho acadêmico - Disciplina de Desenvolvimento de Sistemas API
-
-##  Licença
-
-Este projeto é de código aberto para fins educacionais.
